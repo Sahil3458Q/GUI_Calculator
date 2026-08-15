@@ -1,10 +1,10 @@
 import PySide6.QtWidgets as p 
-import sys
+import sys,Calculate
 
 app = p.QApplication(sys.argv)
 
 window = p.QWidget()
-window.resize(400,200)
+window.resize(400,300)
 
 layout = p.QVBoxLayout()
 
@@ -65,7 +65,8 @@ def click(button):
     answer.setText(answer.text() + button.text())
 
 def solve():
-    answer.setText(str(eval(answer.text())))
+    answer.setText(str(Calculate.calculate(answer.text())))
+    # print(Calculate(answer.text()))
 
 buttons = [
     b1, b2, b3,
