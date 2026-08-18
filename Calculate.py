@@ -1,7 +1,5 @@
 import math
 
-user_input = "12.00+22.89-99-908.22"
-
 def make_eq(user_input):
     eq=[]
     num = ""
@@ -24,6 +22,9 @@ def solve(eq):
         while k in eq:
             pos = eq.index(k)
             if k == "/":
+                if float(eq[pos+1]) == 0 :
+                    return "Divided by zero"
+                    break
                 ans = float(eq[pos-1])/float(eq[pos+1])
             elif k == "*":
                 ans = float(eq[pos-1])*float(eq[pos+1])
