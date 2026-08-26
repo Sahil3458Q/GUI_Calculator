@@ -38,3 +38,5 @@ def solve(eq):
 
 def calculate(user_input):
     return solve(make_eq(user_input))
+
+

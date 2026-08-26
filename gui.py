@@ -1,6 +1,5 @@
 import PySide6.QtWidgets as p 
 import sys,Calculate
-import threading ,queue
 
 app = p.QApplication(sys.argv)
 
@@ -52,7 +51,8 @@ l4.addWidget(b16)
  
 
 eq = p.QLabel("")
-answer = p.QLabel("==> ")
+answer = p.QLineEdit()
+answer.setReadOnly(True)
 
 layout.addWidget(eq)
 layout.addWidget(answer)
@@ -63,19 +63,11 @@ layout.addLayout(l4)
 
 window.setLayout(layout)
 
-
 def click(button):
     eq.setText(eq.text() + button.text())
 
-
-# Threading
-neq = queue.Queue()
-
-def get_eq():
-    neq.put(eq.text())
-
 def solve():
-    answer.setText("==> "+str(Calculate.calculate(neq.get())))
+    answer.setText((Calculate.calculate(eq.text())))
 
 buttons = [
     b1, b2, b3,
